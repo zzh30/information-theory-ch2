@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Cover 与 Thomas《信息论基础》第二版第二章 24 道偶数题中文复习册，含考场简写、基础讲解和公式速查。">
+<title>信息论复习册 · 第二章偶数题</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="katex.min.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="katex.min.js"></script>
+<script defer src="lessons.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header id="top">
+  <div class="top-inner">
+    <div class="identity">
+      <button class="icon-button mobile" data-i="menu" id="menu" aria-label="打开习题目录" aria-controls="index"></button>
+      <img src="mark.svg" width="37" height="37" alt="">
+      <div class="brand">信息论复习册</div>
+      <span class="chapter">第二章<span class="chapter-dot">·</span>熵、相对熵与互信息</span>
+    </div>
+    <nav aria-label="复习工具">
+      <button id="formulas" class="top-tool" data-i="sigma">公式速查</button>
+      <button id="print" class="top-tool" aria-label="打印设置" title="打印或另存为 PDF" data-i="print"><span>打印</span></button>
+      <button id="practice" class="top-tool" role="switch" aria-checked="false" title="切换题目时先隐藏解答"><span>自测<span class="mode">模式</span></span><i></i></button>
+    </nav>
+  </div>
+</header>
+<div id="veil" hidden></div>
+<div class="layout">
+  <aside id="index" aria-label="习题目录">
+    <div class="aside-head">
+      <div class="aside-title"><h2>习题目录</h2><span>偶数题 · 24 道</span><button class="icon-button mobile" id="close-nav" data-i="close" aria-label="关闭目录"></button></div>
+      <div class="progress-row"><span>已掌握</span><span><b id="progress-count">0</b> / 24</span></div>
+      <progress value="0" max="24" aria-label="已掌握题数"></progress>
+      <label class="search"><span data-i="search"></span><input id="find" aria-label="搜索题号或关键词" placeholder="搜索题号或关键词" type="search" autocomplete="off"><kbd>/</kbd></label>
+      <div class="filter" aria-label="筛选题目">
+        <button data-filter="all" aria-pressed="true">全部</button>
+        <button data-filter="left" aria-pressed="false">未掌握</button>
+        <button data-filter="saved" aria-pressed="false">已收藏</button>
+      </div>
+    </div>
+    <div id="list" role="navigation" aria-label="题号列表"></div>
+    <div class="legend"><span data-i="storage"></span><span id="storage">进度仅保存在当前浏览器</span></div>
+  </aside>
+  <main id="reader">
+    <div class="mobile-menu mobile">
+      <button id="mobile-index" data-i="list">习题目录</button><span id="mobile-count"></span>
+    </div>
+    <article class="paper">
+      <div class="hero">
+        <div class="mesh" aria-hidden="true"></div>
+        <div class="hero-info">
+          <div class="metadata"><span id="topic"></span><span id="page" data-i="book"></span></div>
+          <h1 tabindex="-1"><span id="qn"></span><span id="qt"></span></h1>
+        </div>
+      </div>
+      <div class="reading">
+        <section aria-labelledby="label-question">
+          <div class="section-title"><h2 id="label-question" data-i="question">题目</h2><button id="save" aria-pressed="false" class="utility"></button></div>
+          <div class="text question" id="question"></div>
+        </section>
+        <section id="solution" aria-label="解答">
+          <div id="solution-bar">
+            <div class="tabs" aria-label="解答版本">
+              <button id="exam" aria-pressed="true" data-i="pen">考场简写</button>
+              <button id="detail" aria-pressed="false" data-i="book">基础讲解</button>
+            </div>
+            <button class="utility" id="hide" data-i="hide">隐藏解答</button>
+          </div>
+          <div id="answer" class="text"></div>
+          <div id="tip-box"><span data-i="bulb"></span><div id="tip" class="text"></div></div>
+        </section>
+        <div id="blind" hidden>
+          <div data-i="hide">解答已隐藏</div>
+          <button id="reveal" class="primary" data-i="show">查看解答</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="prev" class="secondary">上一题</button>
+        <button id="master" aria-pressed="false"></button>
+        <button id="next" class="primary">下一题</button>
+      </div>
+    </article>
+    <footer><span>Cover &amp; Thomas　·　Elements of Information Theory, 2nd ed.</span><span>默认以 2 为底，单位为 bit</span></footer>
+  </main>
+</div>
+<dialog id="sheet"><div class="dialog-head"><h2 data-i="sigma">公式速查</h2><button data-i="close" class="icon-button" aria-label="关闭" data-close></button></div><div class="sheet-content text" id="sheet-content"></div></dialog>
+<dialog id="print-box">
+  <div class="dialog-head"><h2 data-i="print">打印复习资料</h2><button data-i="close" class="icon-button" aria-label="关闭" data-close></button></div>
+  <div class="settings">
+    <fieldset><legend>选择范围</legend><label><input type="radio" name="range" value="one" checked>当前题目</label><label><input type="radio" name="range" value="all">全部 24 题</label><label id="filtered-label"><input type="radio" name="range" value="filter">筛选结果</label></fieldset>
+    <fieldset><legend>选择内容</legend><label><input type="radio" name="contents" value="exam" checked>考场简写</label><label><input type="radio" name="contents" value="detail">基础讲解</label><label><input type="radio" name="contents" value="both">两版解答</label><label><input type="radio" name="contents" value="none">只印题目</label></fieldset>
+    <button id="print-go" class="primary" data-i="print">打印或另存为 PDF</button>
+  </div>
+</dialog>
+<div id="printable"></div>
+<div role="status" id="toast" hidden></div>
+<noscript>本复习册使用 JavaScript 显示题目和数学公式，请开启 JavaScript。</noscript>
+</body>
+</html>
